@@ -91,6 +91,8 @@ def download_from_url(url: str, job_id: str) -> Path:
     out_template = str(UPLOADS_DIR / f"{job_id}_%(title).40s.%(ext)s")
     cmd = [
         "yt-dlp",
+        "--extractor-args",
+        "youtube:player_client=android,web",
         "-f",
         "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/b[ext=mp4]/b",
         "--concurrent-fragments",
