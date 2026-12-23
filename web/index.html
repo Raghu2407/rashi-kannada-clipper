@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rashi Kannada Clipper — Sarvam AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">ಕನ್ನಡ</span>
+      <div>
+        <h1>Rashi Kannada Clipper</h1>
+        <p>Powered by Sarvam AI (Saarika STT + Sarvam-M)</p>
+      </div>
+    </div>
+    <div class="api-bar">
+      <input type="password" id="apiKey" placeholder="Sarvam API Key (or set SARVAM_API_KEY)" />
+      <select id="languageCode" title="Language">
+        <option value="kn-IN" selected>ಕನ್ನಡ (kn-IN)</option>
+        <option value="en-IN">English (en-IN)</option>
+        <option value="hi-IN">हिन्दी (hi-IN)</option>
+        <option value="ta-IN">தமிழ் (ta-IN)</option>
+        <option value="te-IN">తెలుగు (te-IN)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel left-panel">
+      <div class="upload-box" id="uploadBox">
+        <input type="file" id="fileInput" accept="video/*,audio/*" hidden />
+        <p class="upload-title">Drop Kannada Video or Audio here</p>
+        <p class="upload-sub">or <button type="button" id="browseBtn" class="link-btn">browse file</button></p>
+        <span id="fileName" class="file-name"></span>
+      </div>
+
+      <button id="transcribeBtn" class="btn primary" disabled>Transcribe with Sarvam STT</button>
+      <div class="url-row" style="display:flex;gap:8px;">
+        <input type="url" id="mediaUrlInput" placeholder="Or paste YouTube / Instagram Reel URL..." style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:6px;font-size:13px;" />
+        <button id="transcribeUrlBtn" class="btn secondary">Fetch & Transcribe</button>
+      </div>
+      <div id="statusMsg" class="status"></div>
+
+      <div class="player-wrap" id="playerWrap" hidden>
+        <div class="video-stage">
+          <video id="mediaPlayer" controls></video>
+          <div id="captionOverlay" class="caption-overlay" hidden></div>
+        </div>
+        <div class="clip-controls">
+          <div class="time-inputs">
+            <label>Start (s) <input type="number" id="startTime" step="0.1" min="0" value="0" /></label>
+            <label>End (s) <input type="number" id="endTime" step="0.1" min="0" value="10" /></label>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="burnSubtitles" checked />
+            Burn Kannada Subtitles (SRT) into video
+          </label>
+          <div class="action-row">
+            <button id="highlightsBtn" class="btn secondary">✨ AI Suggest Highlights</button>
+            <button id="exportBtn" class="btn primary">✂️ Export Clip</button>
+          </div>
+        </div>
+        <div id="exportResult" class="export-result" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel right-panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="transcript">Transcript</button>
+        <button class="tab" data-tab="highlights">AI Highlights</button>
+      </div>
+
+      <div id="transcriptTab" class="tab-content active">
+        <p class="hint">Click any line to seek. Use <b>Start</b> / <b>End</b> to set clip range.</p>
+        <div id="segmentsList" class="segments-list">
+          <div class="empty">Upload & transcribe a file to see timestamped Kannada text.</div>
+        </div>
+      </div>
+
+      <div id="highlightsTab" class="tab-content">
+        <div id="highlightsList" class="highlights-list">
+          <div class="empty">Click "AI Suggest Highlights" after transcribing to auto-detect best clips.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
